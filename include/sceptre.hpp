@@ -2648,7 +2648,10 @@ template <FixedString Pat> struct SearchRange {
     using Result = MatchResult<detail::Compiled<Pat>::kCaps>;
 
     struct Iterator {
-        std::string_view input;
+        using difference_type = std::ptrdiff_t;
+        using value_type = Result;
+
+        std::string_view input{};
         std::size_t pos = 0;
         Result cur{};
         bool done = true;
@@ -2673,6 +2676,8 @@ template <FixedString Pat> struct SearchRange {
             advance();
             return *this;
         }
+        auto operator++(int) noexcept -> void { advance(); }
+        [[nodiscard]] auto operator==(const Iterator& o) const noexcept -> bool { return done == o.done; }
         [[nodiscard]] auto operator!=(const Iterator& o) const noexcept -> bool { return done != o.done; }
     };
 
