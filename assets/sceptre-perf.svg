@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 218" width="1120" height="218" role="img" aria-label="scept:re vs CTRE v3 benchmarks on Apple Clang 21">
+  <defs>
+    <linearGradient id="cyanBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <style>
+      .bg { fill: #0D1117; }
+      .panel { fill: #11161E; stroke: #21262D; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #F0F6FC; letter-spacing: 0.2px; }
+      .sub { font: 400 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #8B949E; }
+      .lbl { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #8B949E; }
+      .lbl-hi { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #F0F6FC; }
+      .val { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #8B949E; }
+      .val-hi { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #38BDF8; }
+      .badge-bg { fill: rgba(56, 189, 248, 0.14); stroke: rgba(56, 189, 248, 0.35); stroke-width: 1; }
+      .badge { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #38BDF8; }
+      .bar-other { fill: #30363D; }
+      .bar-sceptre { fill: url(#cyanBar); }
+      .rule { stroke: #21262D; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1120" height="218" rx="12"/>
+
+  <!-- Left Panel: Runtime -->
+  <rect class="panel" x="20" y="20" width="530" height="178" rx="10"/>
+  <text class="title" x="44" y="52">Search Runtime</text>
+  <text class="sub" x="44" y="71">30 regexes × 5.5 KB · Apple Clang 21 (-O3)</text>
+  <rect class="badge-bg" x="424" y="37" width="102" height="24" rx="12"/>
+  <text class="badge" x="475" y="53" text-anchor="middle">20.4× faster</text>
+  <line class="rule" x1="44" y1="86" x2="526" y2="86"/>
+
+  <text class="lbl-hi" x="44" y="118">scept:re</text>
+  <rect class="bar-sceptre" x="124" y="103" width="16" height="20" rx="5"/>
+  <text class="val-hi" x="150" y="118">7.22 µs</text>
+
+  <text class="lbl" x="44" y="150">CTRE v3</text>
+  <rect class="bar-other" x="124" y="135" width="324" height="20" rx="5"/>
+  <text class="val" x="458" y="150">147.3 µs</text>
+
+  <text class="sub" x="44" y="182">lower is better · 56,000 / 56,000 exact match &amp; capture parity</text>
+
+  <!-- Right Panel: Compile Time -->
+  <rect class="panel" x="570" y="20" width="530" height="178" rx="10"/>
+  <text class="title" x="594" y="52">Clean Compile Time</text>
+  <text class="sub" x="594" y="71">30 patterns from scratch · Apple Clang 21 (-O3)</text>
+  <rect class="badge-bg" x="980" y="37" width="96" height="24" rx="12"/>
+  <text class="badge" x="1028" y="53" text-anchor="middle">5.0× faster</text>
+  <line class="rule" x1="594" y1="86" x2="1076" y2="86"/>
+
+  <text class="lbl-hi" x="594" y="118">scept:re</text>
+  <rect class="bar-sceptre" x="674" y="103" width="65" height="20" rx="5"/>
+  <text class="val-hi" x="749" y="118">562 ms</text>
+
+  <text class="lbl" x="594" y="150">CTRE v3</text>
+  <rect class="bar-other" x="674" y="135" width="324" height="20" rx="5"/>
+  <text class="val" x="1008" y="150">2,803 ms</text>
+
+  <text class="sub" x="594" y="182">lower is better · single-pass consteval · zero template recursion</text>
+</svg>
